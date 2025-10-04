@@ -23,13 +23,9 @@ function parseMarkdownQuestions(markdown) {
     let metadata = {};
 
     if (categoryJson) {
-      try {
-        const parsed = JSON.parse(categoryJson);
-        category = parsed.category || [];
-        metadata = parsed.metadata || {};
-      } catch (e) {
-        console.error("Error parsing category JSON:", e);
-      }
+      const parsed = JSON.parse(categoryJson);
+      category = parsed.category || [];
+      metadata = parsed.metadata || {};
     }
 
     let type = "text";
@@ -127,8 +123,14 @@ const rl = readline.createInterface({
 rl.question("Do you want to use the sample string? (y/n): ", (answer) => {
   if (answer.toLowerCase() === "y") {
     const result = parseMarkdownQuestions(sampleInput);
-    console.log(JSON.stringify(result, null, 2));
-    rl.close();
+    fs.writeFile("output.json", JSON.stringify(result, null, 2), (err) => {
+      if (err) {
+        console.error("Error writing output.json:", err);
+      } else {
+        console.log("\nOutput saved to output.json");
+      }
+      rl.close();
+    });
   } else {
     rl.question("Please enter your markdown file path: ", (filePath) => {
       fs.readFile(filePath, "utf8", (err, data) => {
@@ -138,8 +140,14 @@ rl.question("Do you want to use the sample string? (y/n): ", (answer) => {
           return;
         }
         const result = parseMarkdownQuestions(data);
-        console.log(JSON.stringify(result, null, 2));
-        rl.close();
+        fs.writeFile("output.json", JSON.stringify(result, null, 2), (err) => {
+          if (err) {
+            console.error("Error writing output.json:", err);
+          } else {
+            console.log("\nOutput saved to output.json");
+          }
+          rl.close();
+        });
       });
     });
   }

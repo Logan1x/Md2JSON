@@ -1,56 +1,20 @@
-Welcome to the quiz parser test!
+Let's begin by getting to know our data.
 
-This text should be ignored by the parser.
-You can write instructions, notes, or anything here.
+- Click :ti[ti-about-dataset] in the bottom left corner of your screen.
 
-# Test Section 1
+# test header
 
-?[q1]{"category":["intro"]}[What is your name?]=\_
+?[question_1]{"category":["data"]}[How was this data collected?]=\_
 
-Some random comment here that is not a question.
+?[question_2]{"category":["data2"]}[What type of attributes have been collected about each student in the sample?]=() {3}
+() Numerical only
+() Categorical only
+() Both numerical and categorical
 
-# Test Section 2
+?[question_3]{"category":["KSA 2"],"metadata":{"Crosscutting Concept(s)":["Patterns"],"NGSS DCI":["ESS1.B"],"Science & Engineering Practice(s)":["Analyzing and Interpreting Data"]}}[Where do shadows form?]=[] {2,4}
+[] Behind the person or object
+[] In front of the person or object
+[] It depends on where the sun is
+[] It depends on where the moon is
 
-?[q2]{"category":["math"]}[Select the correct answer]=() {2}
-() 10
-() 20
-() 30
-
-![This is an image syntax that should be ignored](image.png)
-
-# Test Section 3
-
-?[q3]{"category":["KSA 2"],"metadata":{"Crosscutting Concept(s)":["Patterns"],"NGSS DCI":["ESS1.B"],"Science & Engineering Practice(s)":["Analyzing and Interpreting Data"]}}[Which of the following are states of matter?]=[] {1,3}
-[] Solid
-[] Energy
-[] Liquid
-[] Force
-
-Random note: Check your answers carefully!
-
-# Test Section 4
-
-?[q4]{"category":["statistics"]}[Show the trend of sales over months]=|| {}
-
-Some unrelated paragraph.
-
-# Test Section 5
-
-?[q5]{"category":[],"metadata":{"Hint":"Answer in one word"}}[Name a programming language that starts with J]=\_
-
-# Test Section 6
-
-?[q6]{"category":["misc"]}[Select fruits]=[] {2, 4}
-[] Apple
-[] Carrot
-[] Banana
-[] Orange
-
-# Test Section 7
-
-Some unnecessary text in between questions.
-
-?[q7]{"category":["single"]}[Is the sky blue?]=() {1}
-() Yes
-
-End of test markdown. Thanks!
+?[question_4]{"category":[]}[Capture the final outcome of the plot.]=|| {}
